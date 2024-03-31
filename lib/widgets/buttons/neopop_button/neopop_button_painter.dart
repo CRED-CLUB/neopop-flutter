@@ -39,10 +39,15 @@ class NeoPopButtonPainter extends CustomPainter {
     if (right != Colors.transparent) {
       canvas.drawPath(
         Path()
-          ..moveTo(size.width, 0)
-          ..lineTo(size.width + depth, depth)
-          ..lineTo(size.width + depth, size.height + depth)
-          ..lineTo(size.width, size.height),
+          ..addPolygon(
+            [
+              Offset(size.width, 0),
+              Offset(size.width + depth, depth),
+              Offset(size.width + depth, size.height + depth),
+              Offset(size.width, size.height),
+            ],
+            true,
+          ),
         Paint()
           ..style = PaintingStyle.fill
           ..color = right
@@ -54,10 +59,15 @@ class NeoPopButtonPainter extends CustomPainter {
     if (left != Colors.transparent) {
       canvas.drawPath(
         Path()
-          ..moveTo(0, 0)
-          ..lineTo(-depth, -depth)
-          ..lineTo(-depth, size.height - depth)
-          ..lineTo(0, size.height),
+          ..addPolygon(
+            [
+              Offset.zero,
+              Offset(-depth, -depth),
+              Offset(-depth, size.height - depth),
+              Offset(0, size.height),
+            ],
+            true,
+          ),
         Paint()
           ..style = PaintingStyle.fill
           ..color = left
@@ -69,10 +79,15 @@ class NeoPopButtonPainter extends CustomPainter {
     if (bottom != Colors.transparent) {
       canvas.drawPath(
         Path()
-          ..moveTo(size.width, size.height)
-          ..lineTo(size.width + depth, size.height + depth)
-          ..lineTo(0 + depth, size.height + depth)
-          ..lineTo(0, size.height),
+          ..addPolygon(
+            [
+              Offset(size.width, size.height),
+              Offset(size.width + depth, size.height + depth),
+              Offset(depth, size.height + depth),
+              Offset(0, size.height),
+            ],
+            true,
+          ),
         Paint()
           ..style = PaintingStyle.fill
           ..color = bottom
@@ -84,10 +99,12 @@ class NeoPopButtonPainter extends CustomPainter {
     if (top != Colors.transparent) {
       canvas.drawPath(
         Path()
-          ..moveTo(0, 0)
-          ..lineTo(-depth, -depth)
-          ..lineTo(size.width - depth, -depth)
-          ..lineTo(size.width, 0),
+          ..addPolygon([
+            Offset.zero,
+            Offset(-depth, -depth),
+            Offset(size.width - depth, -depth),
+            Offset(size.width, 0),
+          ], true),
         Paint()
           ..style = PaintingStyle.fill
           ..color = top

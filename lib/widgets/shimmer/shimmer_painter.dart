@@ -35,11 +35,7 @@ class ShimmerPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final smallShimmerWidth = shimmerWidth / 2;
-    final double x = (size.width +
-            (2 * shimmerWidth) +
-            shimmerGapWidth +
-            smallShimmerWidth) *
-        offset;
+    final double x = (size.width + (2 * shimmerWidth) + shimmerGapWidth + smallShimmerWidth) * offset;
     final double y = size.height;
 
     if (!isTiltedLeft) {
@@ -55,21 +51,29 @@ class ShimmerPainter extends CustomPainter {
 
       canvas.drawPath(
         Path()
-          ..moveTo(x1, y)
-          ..lineTo(x2, 0)
-          ..lineTo(x3, 0)
-          ..lineTo(x4, y)
-          ..close(),
+          ..addPolygon(
+            [
+              Offset(x1, y),
+              Offset(x2, 0),
+              Offset(x3, 0),
+              Offset(x4, y),
+            ],
+            true,
+          ),
         Paint()..color = shimmerColor,
       );
 
       canvas.drawPath(
         Path()
-          ..moveTo(x5, y)
-          ..lineTo(x6, 0)
-          ..lineTo(x7, 0)
-          ..lineTo(x8, y)
-          ..close(),
+          ..addPolygon(
+            [
+              Offset(x5, y),
+              Offset(x6, 0),
+              Offset(x7, 0),
+              Offset(x8, y),
+            ],
+            true,
+          ),
         Paint()..color = shimmerColor,
       );
     } else {
@@ -85,21 +89,29 @@ class ShimmerPainter extends CustomPainter {
 
       canvas.drawPath(
         Path()
-          ..moveTo(x1, y)
-          ..lineTo(x2, 0)
-          ..lineTo(x3, 0)
-          ..lineTo(x4, y)
-          ..close(),
+          ..addPolygon(
+            [
+              Offset(x1, y),
+              Offset(x2, 0),
+              Offset(x3, 0),
+              Offset(x4, y),
+            ],
+            true,
+          ),
         Paint()..color = shimmerColor,
       );
 
       canvas.drawPath(
         Path()
-          ..moveTo(x5, y)
-          ..lineTo(x6, 0)
-          ..lineTo(x7, 0)
-          ..lineTo(x8, y)
-          ..close(),
+          ..addPolygon(
+            [
+              Offset(x5, y),
+              Offset(x6, 0),
+              Offset(x7, 0),
+              Offset(x8, y),
+            ],
+            true,
+          ),
         Paint()..color = shimmerColor,
       );
     }

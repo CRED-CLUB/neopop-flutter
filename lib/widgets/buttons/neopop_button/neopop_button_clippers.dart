@@ -13,12 +13,16 @@ class RBottomCenterClipper extends CustomClipper<Path> {
   final double depth;
   @override
   Path getClip(Size size) => Path()
-    ..moveTo(0, 0)
-    ..lineTo(0, size.height + depth)
-    ..lineTo(size.width + depth, size.height + depth)
-    ..lineTo(size.width, size.height)
-    ..lineTo(size.width, 0)
-    ..close();
+    ..addPolygon(
+      [
+        Offset.zero,
+        Offset(0, size.height + depth),
+        Offset(size.width + depth, size.height + depth),
+        Offset(size.width, size.height),
+        Offset(size.width, 0),
+      ],
+      true,
+    );
 
   @override
   bool shouldReclip(covariant CustomClipper oldClipper) => false;
@@ -31,13 +35,17 @@ class RBottomRightClipper extends CustomClipper<Path> {
   final double depth;
   @override
   Path getClip(Size size) => Path()
-    ..moveTo(0, 0)
-    ..lineTo(0, size.height)
-    ..lineTo(0 + depth, size.height + depth)
-    ..lineTo(size.width + depth, size.height + depth)
-    ..lineTo(size.width + depth, depth)
-    ..lineTo(size.width, 0)
-    ..close();
+    ..addPolygon(
+      [
+        Offset.zero,
+        Offset(0, size.height),
+        Offset(0 + depth, size.height + depth),
+        Offset(size.width + depth, size.height + depth),
+        Offset(size.width + depth, depth),
+        Offset(size.width, 0),
+      ],
+      true,
+    );
 
   @override
   bool shouldReclip(covariant CustomClipper oldClipper) => false;
@@ -49,13 +57,17 @@ class RBottomLeftClipper extends CustomClipper<Path> {
   final double depth;
   @override
   Path getClip(Size size) => Path()
-    ..moveTo(0, 0)
-    ..lineTo(0, size.height)
-    ..lineTo(0 + depth, size.height + depth)
-    ..lineTo(size.width + depth, size.height + depth)
-    ..lineTo(size.width, size.height)
-    ..lineTo(size.width, 0)
-    ..close();
+    ..addPolygon(
+      [
+        Offset.zero,
+        Offset(0, size.height),
+        Offset(0 + depth, size.height + depth),
+        Offset(size.width + depth, size.height + depth),
+        Offset(size.width, size.height),
+        Offset(size.width, 0),
+      ],
+      true,
+    );
 
   @override
   bool shouldReclip(covariant CustomClipper oldClipper) => false;
@@ -69,13 +81,17 @@ class RTopRightClipper extends CustomClipper<Path> {
 
   @override
   Path getClip(Size size) => Path()
-    ..moveTo(0, 0)
-    ..lineTo(0, size.height)
-    ..lineTo(size.width, size.height)
-    ..lineTo(size.width + depth, size.height + depth)
-    ..lineTo(size.width + depth, depth)
-    ..lineTo(size.width, 0)
-    ..close();
+    ..addPolygon(
+      [
+        Offset.zero,
+        Offset(0, size.height),
+        Offset(size.width, size.height),
+        Offset(size.width + depth, size.height + depth),
+        Offset(size.width + depth, depth),
+        Offset(size.width, 0),
+      ],
+      true,
+    );
 
   @override
   bool shouldReclip(covariant CustomClipper oldClipper) => false;
@@ -89,11 +105,15 @@ class CenterClipper extends CustomClipper<Path> {
 
   @override
   Path getClip(Size size) => Path()
-    ..moveTo(0, 0)
-    ..lineTo(0, size.height)
-    ..lineTo(size.width, size.height)
-    ..lineTo(size.width, 0)
-    ..close();
+    ..addPolygon(
+      [
+        Offset.zero,
+        Offset(0, size.height),
+        Offset(size.width, size.height),
+        Offset(size.width, 0),
+      ],
+      true,
+    );
 
   @override
   bool shouldReclip(covariant CustomClipper oldClipper) => false;
