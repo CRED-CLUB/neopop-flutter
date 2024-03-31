@@ -5,6 +5,8 @@
 // You may obtain a copy of the License in the LICENSE file or at
 // http://www.apache.org/licenses/LICENSE-2.0
 
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:neopop/utils/color_utils.dart';
 import 'package:neopop/utils/constants.dart';
