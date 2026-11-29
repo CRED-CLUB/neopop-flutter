@@ -23,6 +23,8 @@ dependencies:
 `NeoPopButton` render 5 surfaces, top, left, right, bottom and center.
 `NeoPopButton` widget gives you mutliple configs that you can use for your widget.
 
+> **Note:** If `onTapUp` is `null` (or `enabled` is `false`), the button is rendered in its disabled state and ignores all taps. Always pass an `onTapUp` callback, even an empty one (`onTapUp: () {}`), to keep the button active.
+
 ## Elevated
 
 ![Elevated](https://user-images.githubusercontent.com/9965653/172596228-1bcb92d0-d293-4290-ac38-b9a693a2fab2.png "Elevated Button")
