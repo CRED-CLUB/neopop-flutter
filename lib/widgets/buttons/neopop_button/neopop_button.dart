@@ -90,6 +90,8 @@ class NeoPopButton extends StatefulWidget {
 
   /// The widget below this widget in the tree.
   ///
+  /// The child is centered within the button by default.
+  ///
   /// {@macro flutter.widgets.ProxyWidget.child}
   final Widget child;
 
@@ -228,7 +230,13 @@ class _NeoPopButtonState extends State<NeoPopButton>
       ),
       child: Container(
         decoration: BoxDecoration(color: ctaColor, border: widget.border),
-        child: widget.child,
+        // Shrink-wraps like before under loose constraints; centers the child
+        // when the button is stretched (tight constraints).
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: widget.child,
+        ),
       ),
     );
   }
